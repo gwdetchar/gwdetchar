@@ -27,11 +27,13 @@ __credits__ = 'Duncan Macleod <duncan.macleod@ligo.org>' \
 # import scattering utils
 from .core import (
     OPTIC_MOTION_CHANNELS,
+    IFO_SPECIFIC_CHANNELS,
     TRANSMON_CHANNELS,
     FREQUENCY_MULTIPLIERS,
     get_fringe_frequency,
     get_blrms,
     get_segments,
+    get_optic_motion_channels,
 )
 
 # global figure captions
