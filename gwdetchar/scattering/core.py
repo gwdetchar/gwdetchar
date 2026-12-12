@@ -28,8 +28,17 @@ __credits__ = ('Siddharth Soni <siddharth.soni@ligo.org>, '
                'Alex Urban <alexander.urban@ligo.org>')
 
 OPTIC_MOTION_CHANNELS = {
-    'BS': ['SUS-BS_M1_DAMP_L_IN1_DQ',
-           'SUS-BS_M2_WIT_L_DQ'],
+    'BS': [
+        'SUS-BS_M1_DAMP_L_IN1_DQ',
+        'SUS-BS_M1_DAMP_P_IN1_DQ',
+        'SUS-BS_M1_DAMP_R_IN1_DQ',
+        'SUS-BS_M1_DAMP_T_IN1_DQ',
+        'SUS-BS_M1_DAMP_V_IN1_DQ',
+        'SUS-BS_M1_DAMP_Y_IN1_DQ',
+        'SUS-BS_M2_WIT_L_DQ',
+        'SUS-BS_M3_WIT_L_DQ',
+        'SUS-BS_M3_WIT_P_DQ',
+        'SUS-BS_M3_WIT_Y_DQ',],
     'ETMX': ['SUS-ETMX_M0_DAMP_L_IN1_DQ',
              'SUS-ETMX_R0_DAMP_L_IN1_DQ',
              'SUS-ETMX_L2_WIT_L_DQ'],
@@ -82,38 +91,11 @@ OPTIC_MOTION_CHANNELS = {
 IFO_SPECIFIC_CHANNELS = {
     'L1': {
         'BS': [
-            # M1 Euler channels
-            'SUS-BS_M1_DAMP_T_IN1_DQ',
-            'SUS-BS_M1_DAMP_V_IN1_DQ',
-            'SUS-BS_M1_DAMP_R_IN1_DQ',
-            'SUS-BS_M1_DAMP_P_IN1_DQ',
-            'SUS-BS_M1_DAMP_Y_IN1_DQ',
-
-            # M2 Euler channels
             'SUS-BS_M2_WIT_P_DQ',
             'SUS-BS_M2_WIT_Y_DQ',
-
-            # M3 Euler channels
-            'SUS-BS_M3_WIT_L_DQ',
-            'SUS-BS_M3_WIT_P_DQ',
-            'SUS-BS_M3_WIT_Y_DQ',
         ],
     },
-    'H1': {
-        'BS': [
-            # M1 Euler channels
-            'SUS-BS_M1_DAMP_T_IN1_DQ',
-            'SUS-BS_M1_DAMP_V_IN1_DQ',
-            'SUS-BS_M1_DAMP_R_IN1_DQ',
-            'SUS-BS_M1_DAMP_P_IN1_DQ',
-            'SUS-BS_M1_DAMP_Y_IN1_DQ',
-
-            # M3 Euler channels
-            'SUS-BS_M3_WIT_L_DQ',
-            'SUS-BS_M3_WIT_P_DQ',
-            'SUS-BS_M3_WIT_Y_DQ',
-        ],
-    },
+    'H1': {},
 }
 
 TRANSMON_CHANNELS = ['ASC-X_TR_B_NSUM_OUT_DQ',
