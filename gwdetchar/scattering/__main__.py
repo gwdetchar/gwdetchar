@@ -53,10 +53,10 @@ from ..omega import batch
 
 from . import (
     FREQUENCY_MULTIPLIERS,
+    OPTIC_MOTION_CHANNELS,
     TRANSMON_CHANNELS,
     HIST_CAPTION,
     SCATTER_CAPTION,
-    get_optic_motion_channels,
     get_blrms,
     get_fringe_frequency,
     get_segments,
@@ -143,9 +143,9 @@ def create_parser():
         '-m',
         '--optic',
         action='append',
-        help='optic or channel group to search for scattering signal, '
-             'can be given multiple times, default: all available '
-             'groups for the selected IFO',
+        help='optic to search for scattering signal, can be given '
+             'multiple times, default: {}'.format(
+                 list(OPTIC_MOTION_CHANNELS.keys())),
     )
     parser.add_argument(
         '-p',
@@ -258,17 +258,7 @@ def main(args=None):
     multiplier = args.multiplier_for_threshold
     tstr = str(fthresh).replace('.', '_')
     gpsstr = '%s-%s' % (int(args.gpsstart), int(args.gpsend - args.gpsstart))
-    optic_motion_channels = get_optic_motion_channels(args.ifo)
-
-    args.optic = args.optic or list(optic_motion_channels.keys())
-
-    invalid_optics = set(args.optic) - set(optic_motion_channels)
-
-    if invalid_optics:
-        parser.error(
-            f"Invalid optic groups for {args.ifo}: "
-            f"{', '.join(sorted(invalid_optics))}"
-        )
+    args.optic = args.optic or list(OPTIC_MOTION_CHANNELS.keys())
 
     # go to working directory
     indir = os.getcwd()
@@ -448,15 +438,9 @@ def main(args=None):
 
     # -- find scattering evidence -----
 
-    # read data for optic motion channels and transmons
-    channel_to_optic = {
-        f'{args.ifo}:{channel}': optic
-        for optic in args.optic
-        for channel in optic_motion_channels[optic]
-    }
-
-    osems = list(channel_to_optic.keys())
-
+    # read data for OSEMs and transmons
+    osems = ['%s:%s' % (args.ifo, c) for optic in args.optic for
+             c in OPTIC_MOTION_CHANNELS[optic]]
     transmons = ['%s:%s' % (args.ifo, c) for c in TRANSMON_CHANNELS]
     allchannels = osems + transmons
 
@@ -495,7 +479,7 @@ def main(args=None):
     for i, channel in enumerate(sorted(osems)):
         logger.info("-- Processing %s --" % channel)
         chanstr = re.sub('[:-]', '_', channel).replace('_', '-', 1)
-        optic = channel_to_optic[channel]
+        optic = channel.split('-')[1].split('_')[0]
         flag = '%s:DCH-%s_SCATTERING_GE_%s_HZ:1' % (args.ifo, optic, tstr)
         scatter_segments[channel] = DataQualityFlag(
             flag,

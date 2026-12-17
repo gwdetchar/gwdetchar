@@ -70,11 +70,8 @@ SCATTER = TimeSeries(
     sample_rate=SAMPLE,
 ).highpass(10)
 
-OSEMS = [
-    chan
-    for group in scattering_cli.get_optic_motion_channels(IFO).values()
-    for chan in group
-]
+OSEMS = [chan for group in scattering_cli.OPTIC_MOTION_CHANNELS.values()
+         for chan in group]
 AUX = TimeSeriesDict({
     **{
         ':'.join([IFO, chan]): TimeSeries(

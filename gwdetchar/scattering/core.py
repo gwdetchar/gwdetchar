@@ -36,6 +36,8 @@ OPTIC_MOTION_CHANNELS = {
         'SUS-BS_M1_DAMP_V_IN1_DQ',
         'SUS-BS_M1_DAMP_Y_IN1_DQ',
         'SUS-BS_M2_WIT_L_DQ',
+        'SUS-BS_M2_WIT_P_DQ',
+        'SUS-BS_M2_WIT_Y_DQ',
         'SUS-BS_M3_WIT_L_DQ',
         'SUS-BS_M3_WIT_P_DQ',
         'SUS-BS_M3_WIT_Y_DQ',],
@@ -86,16 +88,6 @@ OPTIC_MOTION_CHANNELS = {
             'SUS-SRM_M3_WIT_L_DQ'],
     'TMSX': ['SUS-TMSX_M1_DAMP_L_IN1_DQ'],
     'TMSY': ['SUS-TMSY_M1_DAMP_L_IN1_DQ'],
-}
-
-IFO_SPECIFIC_CHANNELS = {
-    'L1': {
-        'BS': [
-            'SUS-BS_M2_WIT_P_DQ',
-            'SUS-BS_M2_WIT_Y_DQ',
-        ],
-    },
-    'H1': {},
 }
 
 TRANSMON_CHANNELS = ['ASC-X_TR_B_NSUM_OUT_DQ',
@@ -212,33 +204,3 @@ def get_segments(series, threshold, name=None, pad=0):
         threshflag = thresh.to_dqflag(name or series.name)
         threshflag.protract(pad)
         return threshflag.coalesce()
-
-
-def get_optic_motion_channels(ifo):
-    """Return common and IFO-specific optic motion channels.
-
-    Parameters
-    ----------
-    ifo : `str`
-        Interferometer prefix ('L1' or 'H1').
-
-    Returns
-    -------
-    channels : `dict`
-        Common and IFO-specific channel groups.
-    """
-    if ifo not in IFO_SPECIFIC_CHANNELS:
-        raise ValueError(f"Unsupported interferometer: {ifo}")
-
-    channels = {
-        group: ch_list.copy()
-        for group, ch_list in OPTIC_MOTION_CHANNELS.items()
-    }
-
-    for group, ch_list in IFO_SPECIFIC_CHANNELS[ifo].items():
-        channels.setdefault(group, []).extend(ch_list)
-
-    return {
-        group: list(dict.fromkeys(ch_list))
-        for group, ch_list in channels.items()
-    }

@@ -40,7 +40,7 @@ from ..omega import highpass
 from ..io.datafind import get_data
 
 from . import (
-    get_optic_motion_channels,
+    OPTIC_MOTION_CHANNELS,
     get_fringe_frequency,
 )
 
@@ -51,12 +51,9 @@ use('Agg')
 from . import plot  # noqa: E402
 
 __author__ = 'Alex Urban <alexander.urban@ligo.org>'
-__credits__ = (
-    'Joshua Smith <joshua.smith@ligo.org>, '
-    'Andrew Lundgren <andrew.lundgren@ligo.org>, '
-    'Duncan Macleod <duncan.macleod@ligo.org>, '
-    'Siddharth Soni <siddharth.soni@ligo.org>'
-)
+__credits__ = 'Joshua Smith <joshua.smith@ligo.org>' \
+              'Andrew Lundgren <andrew.lundgren>@ligo.org>' \
+              'Duncan Macleod <duncan.macleod@ligo.org>'
 
 # global variables
 
@@ -66,6 +63,8 @@ ASD_KW = {
     'overlap': 4,
 }
 
+MOTION_CHANNELS = [channel for key in OPTIC_MOTION_CHANNELS.keys()
+                   for channel in OPTIC_MOTION_CHANNELS[key]]
 
 PROG = ('python -m gwdetchar.scattering.simple' if sys.argv[0].endswith('.py')
         else os.path.basename(sys.argv[0]))
@@ -202,12 +201,7 @@ def main(args=None):
     gpsstart = gps - 0.5 * args.duration
     gpsend = gps + 0.5 * args.duration
     primary = ':'.join([ifo, args.primary_channel])
-    optic_motion_channels = get_optic_motion_channels(ifo)
-    channels = [
-        ':'.join([ifo, channel])
-        for group in optic_motion_channels.values()
-        for channel in group
-    ]
+    channels = [':'.join([ifo, c]) for c in MOTION_CHANNELS]
     thresh = args.frequency_threshold
     multipliers = [int(x) for x in args.multipliers.split(',')]
     harmonic = args.multiplier_for_threshold
